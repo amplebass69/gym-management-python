@@ -6,9 +6,8 @@ import random
 import json
 app = Flask(__name__, static_url_path='/static')
 
-# --- Configuration (Same as before) ---
-SUPABASE_URL = "https://ilymrsgbgdhzqnxypwcm.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlseW1yc2diZ2RoenFueHlwd2NtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMwMzY2NzIsImV4cCI6MjA3ODYxMjY3Mn0.rs6FTM3SLgoz1pce0kc6E3hOefWm5rKHeg2HpWQ8OfE"
+SUPABASE_URL="https://xpghiwiarrtmggzrdbsf.supabase.co"
+SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwZ2hpd2lhcnJ0bWdnenJkYnNmIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDk5NjI4MSwiZXhwIjoyMDk2NTcyMjgxfQ.e-pLxzh71QyGCMaZHvJGfnaZ16knQojCm3gTkCnCgMQ"
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 app = Flask(__name__)
@@ -152,10 +151,6 @@ def currency_filter(value):
 
 @app.template_filter('format_isodate')
 def format_isodate_filter(value, format_str="%b %d, %Y"):
-    """
-    Parses a Supabase ISO timestamp string and formats it.
-    This is much more robust.
-    """
     if not value:
         return "N/A"
     try:
